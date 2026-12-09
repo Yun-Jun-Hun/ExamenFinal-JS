@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f3f6fb">
+    <title>Sistema de matrícula</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="contenedor">
+        <header class="encabezado">
+            <p class="etiqueta">PORTAL ACADÉMICO</p>
+            <h1>Registro de matrícula</h1>
+            <p class="introduccion">Ingresa los datos del estudiante para calcular el costo de su matrícula.</p>
+        </header>
+
+        <!-- Formulario principal: todos los datos requeridos para calcular la matrícula. -->
+        <section class="tarjeta" aria-labelledby="tituloFormulario">
+            <div class="titulo-seccion">
+                <span class="numero-seccion" aria-hidden="true">01</span>
+                <div>
+                    <h2 id="tituloFormulario">Datos del estudiante</h2>
+                    <p>Completa todos los campos para continuar.</p>
+                </div>
+            </div>
+
+            <p id="mensajeError" class="mensaje-error" role="alert" hidden></p>
+
+            <form id="formularioMatricula" novalidate>
+                <div class="rejilla-formulario">
+                    <div class="campo">
+                        <label for="nombre">Nombre del estudiante</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Ej. Ana Pérez" autocomplete="name" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="curso">Nombre del curso</label>
+                        <input type="text" id="curso" name="curso" placeholder="Ej. Matemática" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="creditos">Cantidad de créditos</label>
+                        <input type="number" id="creditos" name="creditos" min="1" step="1" placeholder="Ej. 18" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="costoCredito">Costo por crédito</label>
+                        <div class="entrada-con-prefijo">
+                            <span aria-hidden="true">S/</span>
+                            <input type="number" id="costoCredito" name="costoCredito" min="0.01" step="any" placeholder="0.00" required>
+                        </div>
+                    </div>
+
+                    <div class="campo campo-completo">
+                        <label for="tipoBeca">Tipo de beca</label>
+                        <select id="tipoBeca" name="tipoBeca" required>
+                            <option value="" selected disabled>Selecciona una opción</option>
+                            <option value="ninguna">Sin beca (0%)</option>
+                            <option value="parcial">Beca parcial (25%)</option>
+                            <option value="completa">Beca completa (50%)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="nota-calculo">
+                    <span class="icono-info" aria-hidden="true">i</span>
+                    <p>Con más de 20 créditos se aplica un descuento adicional del 15% después de la beca. El derecho administrativo es S/ 50.00.</p>
+                </div>
+
+                <button type="submit">
+                    Registrar matrícula
+                    <span aria-hidden="true">→</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- JavaScript muestra aquí el detalle cuando se registra correctamente. -->
+        <section id="resultado" class="tarjeta tarjeta-resultado" aria-live="polite" hidden></section>
+
+        <footer>Sistema de registro de matrículas</footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
