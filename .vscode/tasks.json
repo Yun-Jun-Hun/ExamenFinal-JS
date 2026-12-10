@@ -1,0 +1,19 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run matrícula web app",
+			"type": "shell",
+			"command": "python3",
+			"args": [
+				"-m",
+				"http.server",
+				"8000",
+				"--directory",
+				"repaso-final"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}
